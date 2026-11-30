@@ -1,0 +1,29 @@
+{
+  "name": "forms-tool",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Small CLI for Google Forms (read/edit structure, read responses), Apps Script projects, Drive downloads and Sheets values, for use by people and by Claude.",
+  "scripts": {
+    "authorize": "tsx --env-file=.env.local src/authorize.ts",
+    "forms-list": "tsx --env-file=.env.local src/cli.ts forms-list",
+    "get-form": "tsx --env-file=.env.local src/cli.ts get-form",
+    "responses": "tsx --env-file=.env.local src/cli.ts responses",
+    "update": "tsx --env-file=.env.local src/cli.ts update",
+    "script-create": "tsx --env-file=.env.local src/cli.ts script-create",
+    "script-pull": "tsx --env-file=.env.local src/cli.ts script-pull",
+    "script-push": "tsx --env-file=.env.local src/cli.ts script-push",
+    "drive-download": "tsx --env-file=.env.local src/cli.ts drive-download",
+    "sheet-get": "tsx --env-file=.env.local src/cli.ts sheet-get",
+    "sheet-put": "tsx --env-file=.env.local src/cli.ts sheet-put",
+    "sheet-grow": "tsx --env-file=.env.local src/cli.ts sheet-grow"
+  },
+  "dependencies": {
+    "google-auth-library": "^10.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

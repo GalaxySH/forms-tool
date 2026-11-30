@@ -1,0 +1,16 @@
+[
+  {
+    "createItem": {
+      "item": {
+        "title": "Example question added via the API",
+        "questionItem": {
+          "question": {
+            "required": false,
+            "textQuestion": { "paragraph": false }
+          }
+        }
+      },
+      "location": { "index": 0 }
+    }
+  }
+]

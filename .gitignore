@@ -4,3 +4,6 @@ node_modules
 .env.*.local
 *.log
 *.stackdump
+
+# per-form notes, request files and anything else tied to one account or org
+/local/

@@ -26,6 +26,7 @@ cd "$FORMS_TOOL" && npm run -s get-form -- <formId> > "<scratchpad>/form.json"
 
 | Command | Does |
 |---|---|
+| `whoami` | which account the token is, its scopes, the commands it can run |
 | `forms-list` | forms the account can see: id, name, modifiedTime, owners |
 | `get-form [-- <formId>]` | structure: items, itemIds, questionIds, settings |
 | `responses [-- <formId>]` | every response, all pages |
@@ -42,11 +43,18 @@ The form id is the long id in `/forms/d/<formId>/edit` (not the `/e/.../viewform
 Without one, form commands fall back to `FORM_ID` in `.env.local`, which may be a different
 form than the one in front of you: pass the id explicitly.
 
+**Accounts and scopes.** Every command takes `--profile NAME` (one profile per Google account;
+no flag = the default one). Run `whoami` first when it matters which account acts. Tokens carry
+only the scopes the user chose; if a command needs one it lacks, the CLI stops and prints an
+`npm run authorize -- ... --add <command>` line. Pass that to the user to run; it needs them
+to sign in. Per-form notes, if any, are in `local/<name>/CLAUDE.md` under the repo.
+
 ## Rules
 
 1. **Never read, print or copy `.env.local`** (client secret and refresh token). If a command
    fails with `invalid_grant`, the token expired: ask the user to run `npm run authorize`
-   themselves and paste the token into `.env.local`. Don't run authorize for them.
+   themselves (with `--profile NAME` if it was a profile) and paste the token into `.env.local`.
+   Don't run authorize for them.
 2. **Writes are live and have no undo.** Before `update`, `sheet-put`, `script-push` or
    `script-create`, show the user exactly what will change and get a yes. For a form, that
    means: `get-form` first, write the request array to a file, describe it, apply it, then

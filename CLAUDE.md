@@ -1,12 +1,18 @@
 # forms-tool — project context
 
 CLI over the Google Forms, Apps Script, Drive and Sheets REST APIs (setup and commands:
-`README.md`). Code: `src/auth.ts` (OAuth, scopes), `forms-api.ts`, `script-api.ts`,
-`drive-sheets-api.ts`, `cli.ts` (commands), `authorize.ts` (one-time token flow). The Claude
-Code skill is `skill/SKILL.md`; keep it in step with the commands.
+`README.md`). Code: `src/scopes.ts` (each command's scope, groups), `env.ts` (profiles),
+`auth.ts` (tokens, tokeninfo), `forms-api.ts`, `script-api.ts`, `drive-sheets-api.ts`,
+`cli.ts` (commands; checks the scope first), `authorize.ts` (per-profile token flow). The Claude
+Code skill is `skill/SKILL.md`; keep it, `scopes.ts` and the README in step with the commands.
+A new command needs an entry in `COMMAND_SCOPES` (and a group).
 
-Keep this repo generic: nothing in it should name a particular form, sheet, org or person.
-Per-form notes and request files live with the project that owns the form.
+Keep the tracked files generic: nothing in them should name a particular form, sheet, org or
+person. Per-form notes, request files and anything account-specific go in `local/<name>/`
+(gitignored). Before editing a form, read the matching `local/*/CLAUDE.md` if there is one.
+
+- Profiles: `--profile NAME` selects `FORMS_REFRESH_TOKEN_<NAME>` / `FORM_ID_<NAME>`. Run
+  `whoami` (with the profile) to see which account a token is before writing anything.
 
 - Never print, copy or commit `.env.local` (OAuth client secret + refresh token).
 - `npx tsc --noEmit` type-checks. There are no tests; check a change with a read-only command

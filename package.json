@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Small CLI for Google Forms (read/edit structure, read responses), Apps Script projects, Drive downloads and Sheets values, for use by people and by Claude.",
   "scripts": {
     "authorize": "tsx --env-file=.env.local src/authorize.ts",
